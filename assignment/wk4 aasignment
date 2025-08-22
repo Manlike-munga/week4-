@@ -1,0 +1,31 @@
+def main():
+    filename = input("Enter the filename you want to read: ")
+
+    try:
+        #Opening the input file
+        with open(filename, "r") as infile:
+            content = infile.read()
+            print("\n✅ File read successfully!\n")
+            
+            #Changing to uppercase
+            next_content = content.upper()
+
+        # Creating a new filename for the output
+        new_filename = "next_" + filename
+
+        # Writing changed content to new file
+        with open(new_filename, "w") as outfile:
+            outfile.write(next_content)
+
+        print(f"✅ Modified content has been saved to '{new_filename}'")
+        
+        #Error handling
+    except FileNotFoundError:
+        print("❌ Error: The file does not exist.")
+    except PermissionError:
+        print("❌ Error: You don't have permission to read this file.")
+    except Exception as e:
+        print(f"❌ Unexpected error: {e}")
+
+if __name__ == "__main__":
+    main()
